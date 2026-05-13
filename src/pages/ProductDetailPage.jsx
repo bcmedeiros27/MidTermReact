@@ -2,11 +2,15 @@ import { useParams, useNavigate } from 'react-router-dom';
 import useFetch from '../hooks/Usefetch';
 import Button from '../components/Button';
 import Spinner from '../components/Spinner';
+import { useTheme } from '../context/ThemeContext';
+import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { data, loading, error } = useFetch('/db.json');
+    const { theme } = useTheme();
 
   if (loading) {
     return <Spinner />;
@@ -24,7 +28,7 @@ export default function ProductDetailPage() {
 
   return (
     <div>
-      <h1>{product.title}</h1>
+      <h1 style={{ color: theme.heading }}>{product.title}</h1>
 
       <img
         src={product.image}

@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import useFetch from '../hooks/Usefetch';
 import Spinner from '../components/Spinner';
+import { useTheme } from '../context/ThemeContext';
 
 export default function ProductsPage() {
   const { data, loading, error } = useFetch('/db.json');
   const [showLoading, setShowLoading] = useState(true);
+  const { theme } = useTheme();
 
   useEffect(() => {
     if (!loading) {
@@ -27,11 +29,11 @@ export default function ProductsPage() {
 
   return (
     <div>
-      <h1>Products</h1>
+      <h1 style={{ color: theme.heading }}>Products</h1>
 
       {data.products.map((product) => (
         <div key={product.id}>
-          <Link to={`/products/${product.id}`}>
+          <Link style={{ color: theme.link }} to={`/products/${product.id}`}>
             <img
               src={product.image}
               alt={product.title}
